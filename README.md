@@ -21,7 +21,9 @@ Nyisd meg az oldalt Safariban, majd **Megosztás › Főképernyőhöz adás**. 
 | `index.html` | A képernyők és a kinézet |
 | `tananyag.js` | A hat fejezet minden leckéje, feladata és próbája |
 | `app.js` | A működés: út, leckék, ismétlés, próbák, pontok, a kutya rajza |
+| `kert.js` | A kert rajzai és a megkoppintható titkok |
 | `sw.js` | Internet nélküli működés |
+| `frissit.js`, `verzio.json` | Automatikus átváltás az új változatra |
 | `manifest.webmanifest`, `ikon-*.png` | Név és ikon a főképernyőn |
 | `*.woff2` | Onest betűtípus (SIL Open Font License, lásd `LICENSE-betuk.txt`) |
 
@@ -31,4 +33,6 @@ A szövegek szabadon javíthatók a `tananyag.js`-ben. A leckék és a feladatok
 
 ## Frissítés
 
-Az új `index.html`, `app.js` és `tananyag.js` a következő megnyitáskor magától megérkezik. Betű vagy ikon cseréjekor írd át a verziót a `sw.js` elején.
+Az app indításkor, visszatéréskor és tíz percenként megnézi a `verzio.json`-t. Ha ott más szám áll, mint az `index.html` elején (`<meta name="verzio">`), magától letölti az új fájlokat és újraindul. Lecke vagy próba közben megvárja a végét.
+
+Ha kézzel írsz át valamit, írj be ugyanazt az új értéket mindkét helyre. Betű vagy ikon cseréjekor a `sw.js` elején is írd át a verziót.

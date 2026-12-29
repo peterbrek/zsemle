@@ -2,11 +2,12 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
+<meta name="verzio" content="0221495f5e">
 <title>Zsemle</title>
 <meta name="description" content="Rövid leckék gyerekeknek a szorongásról, egy corgi edzőtárssal.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0F1620">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#8FD3F5">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0B1433">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zsemle">
@@ -17,7 +18,7 @@
 @font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(onest-latin.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-A3,U+A5,U+A7-AB,U+AE-B4,U+B6-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-309,U+323,U+329,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212}
 @font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(onest-latin-ext.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17F,U+181,U+186-18A,U+18E-194,U+196-199,U+19D,U+1A0-1A1,U+1A4-1A5,U+1AC-1AD,U+1AF-1B0,U+1B2-1B4,U+1B7,U+1CD-1DD,U+1E6-1E7,U+1F0,U+1F8-1F9,U+218-21B,U+237,U+244-245,U+24C-24D,U+253-254,U+256-257,U+259,U+25B,U+260,U+263,U+268-269,U+272,U+289,U+28B-28C,U+292,U+294,U+2B7,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1E04-1E05,U+1E0C-1E0D,U+1E24-1E25,U+1E32-1E3B,U+1E3E-1E3F,U+1E42-1E47,U+1E56-1E57,U+1E5A-1E5D,U+1E62-1E63,U+1E6C-1E6D,U+1E80-1E85,U+1E90-1E93,U+1E9E,U+1EF2-1EF9,U+20B4,U+20B8,U+20BA,U+20BC-20BD,U+A78B-A78C}
 
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0F1620);--lap:light-dark(#F0F3F8,#1A2431);--ink:light-dark(#172033,#EEF3F9);--halk:light-dark(#55617A,#A9B6C8);--vonal:light-dark(#D5DCE7,#324054);--fo:light-dark(#2447C9,#9DB3FF);--foT:light-dark(#fff,#0F1620);--foH:light-dark(#E3E9FF,#24345F);--jo:light-dark(#0C6B55,#7FE0C3);--joH:light-dark(#DDF4EC,#123B33);--ujra:light-dark(#8A4200,#FFC48A);--ujraH:light-dark(#FFE8CF,#46300F);--nar:#EE9147;--t:max(14px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
+:root{color-scheme:light dark;--csill:0;--bg:light-dark(#fff,#0F1620);--lap:light-dark(#F0F3F8,#1A2431);--ink:light-dark(#172033,#EEF3F9);--halk:light-dark(#55617A,#A9B6C8);--vonal:light-dark(#D5DCE7,#324054);--fo:light-dark(#2447C9,#9DB3FF);--foT:light-dark(#fff,#0F1620);--foH:light-dark(#E3E9FF,#24345F);--jo:light-dark(#0C6B55,#7FE0C3);--joH:light-dark(#DDF4EC,#123B33);--ujra:light-dark(#8A4200,#FFC48A);--ujraH:light-dark(#FFE8CF,#46300F);--nar:#EE9147;--eg1:light-dark(#8FD3F5,#0B1433);--eg2:light-dark(#DDF4FC,#27396B);--nap:light-dark(#FFD84D,#F3EDC8);--felho:light-dark(rgba(255,255,255,.95),rgba(190,205,235,.22));--domb1:light-dark(#C4E8A8,#1D4A3A);--domb2:light-dark(#B4E095,#1A4233);--fu0:light-dark(#A8DC86,#16382B);--ker:light-dark(#fff,#A9B6C8);--hazbe:light-dark(#5B3B22,#F4C45A);--csomo:light-dark(#7CC05F,#275C41);--kavics:light-dark(#DCD9C6,#3A4A4B);--ut1:light-dark(#F2DFB1,#4C4736);--ut2:light-dark(#DCC08A,#3B382C);--mancs:light-dark(#B08C55,#8C8468);--lp:light-dark(#F1F9EB,#101B1C);--t:max(14px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -38,7 +39,7 @@ p{text-wrap:pretty}
 .ful{position:absolute;inset:0;overflow-y:auto;padding:calc(var(--t) + 6px) 20px calc(var(--b) + 96px)}
 .fej{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.pont{flex:none;padding:7px 14px;border-radius:18px;background:var(--lap);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 .het{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:20px;background:var(--lap)}.het p{flex:1;font-weight:600;font-size:16px;line-height:1.3}.napok{display:flex;gap:5px}.napok i{width:15px;height:15px;border-radius:8px;border:2px solid var(--vonal)}.napok i.v{background:var(--nar);border-color:var(--nar)}.napok i.ma{border-color:var(--fo)}
-#esed{margin-top:10px;display:flex;width:100%;align-items:center;gap:12px;padding:13px 16px;border-radius:20px;background:var(--foH);text-align:left;font-weight:700}#esed span{flex:1}
+#esed,#hetiP{margin-top:10px;display:flex;width:100%;align-items:center;gap:12px;padding:13px 16px;border-radius:20px;background:var(--foH);text-align:left;font-weight:700}#esed span,#hetiP span{flex:1}
 .egyseg{margin-top:20px}.egyseg p{margin-top:3px}
 .ut{position:relative;margin-top:14px}.ut svg.v{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cs{position:absolute;width:150px;margin-left:-75px;text-align:center;display:block;padding:0}.cs b{display:grid;place-items:center;width:70px;height:70px;margin:0 auto;border-radius:35px;background:var(--lap);color:var(--halk);font-size:25px;font-weight:800;border:3px solid var(--bg)}.cs span{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:9px;background:var(--bg);font-size:15px;line-height:1.2;font-weight:600;color:var(--halk)}
@@ -47,10 +48,14 @@ p{text-wrap:pretty}
 .cs.nyitott b{background:var(--bg);color:var(--fo);border-color:var(--fo)}.cs.nyitott span{color:var(--ink)}
 .zarva{margin-top:10px;padding:14px 16px;border-radius:20px;background:var(--lap);color:var(--halk)}.zarva h2{font-size:18px}.vegig{padding:18px;border-radius:24px;background:var(--foH)}
 </style>
-<main class="ful" id="f-ut">
+<main class="ful kert" id="f-ut">
+<div class="eg">
 <div class="fej"><h1 tabindex="-1">Az edzésterved</h1><div class="pont" data-pont></div></div>
 <div class="het"><p id="hetSz"></p><div class="napok" id="napok" aria-hidden="true"></div></div>
 <button id="esed" hidden><span></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button id="hetiP" hidden><span></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div id="elokert"><div id="taj"></div><button class="postasG" data-t="postas" aria-label="Valaki a kerítés mögött"></button><button class="kapuH" data-t="haz" id="kapuHaz" aria-label="Kutyaház"></button></div>
+</div>
 <div id="utak"></div>
 </main>
 
@@ -70,9 +75,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;heigh
 .terv{display:grid;gap:14px}.terv small{display:block;font-size:15px;font-weight:600;color:var(--halk)}.terv p{font-weight:700;font-size:18px;line-height:1.3;margin-top:3px;color:var(--ink)}
 #knev{width:100%;height:50px;padding:0 14px;border:2px solid var(--vonal);border-radius:16px;background:var(--bg);color:var(--ink);font:600 18px Onest,sans-serif;-webkit-user-select:text;user-select:text}
 </style>
-<main class="ful" id="f-kutya" hidden>
+<main class="ful kert" id="f-kutya" hidden>
+<div class="eg">
 <div class="fej"><h1 tabindex="-1" data-knev></h1><div class="pont" data-pont></div></div>
-<div id="nagyK"></div>
+<div id="szin"><div id="szinTaj"></div><div id="szinHaz"></div><button id="nagyK" aria-label="Simogasd meg"></button><svg id="szinTal" viewBox="0 0 80 80" aria-hidden="true"></svg><svg id="szinCsont" viewBox="0 0 80 80" aria-hidden="true"></svg></div>
+</div>
+<p id="titokSz" class="tabla" hidden></p>
 <section class="doboz"><h2>Holmik</h2><p class="kis halk" id="ruhaSz"></p><div class="ruhak" id="ruhak"></div></section>
 <section class="doboz"><h2>Jelvények</h2><div class="jelv" id="jelv"></div></section>
 <section class="doboz" id="dobozD" hidden><h2>A csukott doboz</h2><p id="dobozSz"></p><button class="g" id="dobozG">Kinyitom</button></section>
@@ -115,13 +123,36 @@ dialog{width:min(420px,calc(100vw - 36px));padding:24px 22px 20px;border:0;borde
 .info .terv p{color:var(--ink);font-size:18px}
 .dob{text-align:center}
 @media(max-height:620px){.dob svg{height:84px;width:auto}.kesobb{display:none}.veg{gap:8px}.veg .k{width:36%}.info .k{width:min(120px,30%)}.info{gap:10px}#pTest{gap:10px}#pTest h2{margin-top:2px}.sk output{font-size:46px}.szam{font-size:74px}}
+@media(prefers-color-scheme:dark){:root{--csill:1}.titok svg,.kapuH svg,#szinHaz svg,.disz{filter:brightness(.84)}}
+.kert{background:var(--fu0)}.eg::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:500px;background:var(--eg1)}.disz{position:absolute;width:112px;height:112px;pointer-events:none}.ut svg.disz{inset:auto}
+.eg{position:relative;margin:calc(var(--t)*-1 - 6px) -20px 0;padding:calc(var(--t) + 6px) 20px 0;background:linear-gradient(var(--eg1),var(--eg2))}
+.kert .pont,.kert .het,.kert .doboz,.kert .zarva,.kert .vegig,.tabla{background:var(--bg)}.kert .ruhak button,.kert .jelv b,.kert .doboz .g2{background:var(--lap)}.kert .ruhak svg{background:light-dark(transparent,#DCE3F1)}.kert .jelv .van b{background:var(--nar)}
+.tajkep{display:block;width:100%}#elokert{position:relative;margin:-14px -20px 0}.kapuH{position:absolute;right:16px;bottom:-12px;width:29%;max-width:128px;padding:0}.kapuH svg{display:block;width:100%}.postasG{position:absolute;left:32%;bottom:14%;width:13%;height:46%}
+.postas{transform:translateY(9px)}.postas.fel{animation:felbuk 2.600s ease}@keyframes felbuk{0%,100%{transform:translateY(9px)}14%,80%{transform:translateY(-16px)}22%{transform:translateY(-12px)}}
+.zona{position:relative;margin:0 -20px;padding:16px 20px 30px}.zona:first-child{padding-top:22px}.zona:last-child{padding-bottom:calc(var(--b) + 110px);margin-bottom:calc((var(--b) + 96px)*-1)}.zona .ut{margin-top:20px}
+.hul{position:absolute;left:0;top:-15px;width:100%;height:16px}.zona:first-child .hul{display:none}.apro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tabla{position:relative;z-index:1;padding:13px 16px;border-radius:20px}.zarva{position:relative;margin-top:0}.cs{z-index:2}.cs b{box-shadow:0 3px 0 rgba(23,32,51,.14)}.cs:not(.kesz):not(.most):not(.nyitott) b{background:light-dark(#E6EAF1,#2A3646)}
+.utKutya{pointer-events:auto;padding:0;z-index:2;width:112px}.utKutya svg{display:block;width:100%}
+.titok{position:absolute;width:92px;height:92px;padding:0;z-index:1}.titok svg{display:block;width:100%;height:100%;overflow:visible}.titok:not(.megvan) svg{animation:integet 9s ease-in-out var(--kes) infinite}@keyframes integet{0%,92%,100%{transform:none}94%{transform:rotate(-7deg)}96%{transform:rotate(7deg)}98%{transform:rotate(-4deg)}}
+.titok.ugrik.most svg,.kapuH.most svg,.ugrik2 svg{animation:ugrik .6s ease}@keyframes ugrik{30%{transform:translateY(-18px) scale(1.060,.960)}60%{transform:none}78%{transform:translateY(-6px)}}
+.titok.dol.most svg{animation:gurul 1.400s ease}@keyframes gurul{45%{transform:translateX(26px) rotate(200deg)}100%{transform:none}}.titok.forog.most svg{animation:forog .7s ease}@keyframes forog{to{transform:rotate(360deg)}}
+.titok.el.most svg{animation:elrepul 2.200s ease}@keyframes elrepul{40%{transform:translate(20px,-46px) rotate(18deg);opacity:1}55%,60%{transform:translate(40px,-80px) rotate(30deg);opacity:0}61%{transform:translate(-20px,-30px);opacity:0}100%{transform:none;opacity:1}}
+.titok .ki{transform:translateY(26px);clip-path:inset(-40px -10px 22px -10px)}.titok.ki.most svg{animation:none}.titok.ki.most .ki,.titok.ki.megvan:not(.most) .ki{transform:none;clip-path:none}.titok.ki.most .ki{animation:kibuk .7s cubic-bezier(.3,1.600,.5,1)}@keyframes kibuk{from{transform:translateY(26px)}}
+.lebeg{animation:lebeg 3s ease-in-out infinite}@keyframes lebeg{50%{transform:translateY(-6px)}}.felho{animation:uszik 40s ease-in-out infinite alternate}@keyframes uszik{to{transform:translateX(36px)}}
+.bubi{position:absolute;z-index:6;max-width:236px;padding:11px 15px;border-radius:18px;background:light-dark(#fff,#33456B);color:var(--ink);font-size:16px;font-weight:600;line-height:1.35;box-shadow:0 6px 20px rgba(15,25,45,.22);transform:translateY(-100%);animation:bubi .22s ease}#elokert .bubi,#szin .bubi{transform:none}.bubi::after{content:'';position:absolute;left:26px;bottom:-6px;width:14px;height:14px;border-radius:3px;background:inherit;transform:rotate(45deg)}.bubi.jobb::after{left:auto;right:30px}@keyframes bubi{from{opacity:0}}
+#szin{position:relative;height:286px;margin:-10px -20px 0}#szinTaj{position:absolute;left:0;right:0;bottom:84px}#szin::after{content:'';position:absolute;left:0;right:0;bottom:0;height:88px;background:var(--fu0)}#szin>*{z-index:1}#szinHaz{position:absolute;left:5%;bottom:62px;width:132px}#nagyK{position:absolute;left:50%;margin:0 0 0 -92px;bottom:10px;width:204px;padding:0;z-index:2}#szinTal{position:absolute;right:4%;bottom:14px;width:78px}#szinCsont{position:absolute;left:7%;bottom:6px;width:66px}#szin .bubi{z-index:7}
+#titokSz{font-weight:700;margin-top:12px}.kert .doboz{position:relative}
+#lecke,#proba{background:var(--lp)}.o,.kartya{background:var(--bg)}#sav{background:light-dark(#DCE9D2,#24322F)}.otlet span{background:var(--bg)}.g2,.g:disabled{background:light-dark(#E2EBDA,#24322F)}dialog .g2{background:light-dark(#F0F3F8,#2E3D52)}
+.vege{background:radial-gradient(ellipse 78% 44px at 50% calc(var(--fold) + 30px),var(--fu0) 99%,transparent),linear-gradient(var(--eg1) 0,var(--eg2) var(--fold),var(--fu0) calc(var(--fold) + 30px))!important}.vege .halk{color:var(--ink)}.vege .uj{background:var(--bg)}.vege #sav{background:rgba(255,255,255,.5)}#udv .p i{background:light-dark(#fff,#4A5C85)}#udv .p i.on{background:var(--fo)}
+@media(max-width:360px){.titok{width:76px;height:76px}.disz{width:90px;height:90px}}
 </style>
 <section id="udv" hidden><div class="k" id="uK"></div><div><h1 tabindex="-1" id="uC"></h1><p id="uS"></p></div><div style="display:grid;gap:16px"><div class="p" id="uP" aria-hidden="true"></div><button class="g" id="uG"></button></div></section>
 <dialog id="abl" aria-labelledby="aC"><h2 id="aC"></h2><p id="aS"></p><button class="g" id="aI"></button><button class="g g2" id="aN"></button></dialog>
 </div>
 
 <script src="tananyag.js"></script>
+<script src="kert.js"></script>
 <script src="app.js"></script>
-<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+<script src="frissit.js"></script>
 </body>
 </html>
