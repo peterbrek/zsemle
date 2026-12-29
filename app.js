@@ -32,6 +32,7 @@ const kutya = (kedv = 'nyugi', ruha = S.visel) => {
   const ful = '<path d="M60 98C42 62 38 30 49 13C53 7 61 9 68 15C88 34 100 56 104 76Z" fill="#E8893B"/><path d="M66 84C54 60 51 39 56 26C73 41 85 57 91 74Z" fill="#F9CDA9"/>';
   return `<svg viewBox="0 0 240 262" role="img" aria-label="${esc(S.nev)}, a corgi"><ellipse cx="120" cy="252" rx="92" ry="8" fill="#172033" opacity=".12"/>${ruha.includes('hatizsak') ? '<rect x="36" y="146" width="168" height="88" rx="28" fill="#2C7A4B"/><rect x="36" y="196" width="168" height="38" rx="19" fill="#1C5B36"/>' : ''}<path d="M50 214C46 170 82 146 120 146C158 146 194 170 190 214C188 240 160 250 120 250C80 250 52 240 50 214Z" fill="#E8893B"/><path d="M164 160C190 176 196 206 188 226C180 242 160 248 140 249C172 232 176 192 164 160Z" fill="#CC7029"/><path d="M82 152C76 200 88 248 120 248C152 248 164 200 158 152Z" fill="#FFF8EE"/><ellipse cx="64" cy="243" rx="24" ry="10" fill="#FFF8EE"/><ellipse cx="176" cy="243" rx="24" ry="10" fill="#FFF8EE"/><rect x="86" y="200" width="30" height="51" rx="14" fill="#FFF8EE"/><rect x="124" y="200" width="30" height="51" rx="14" fill="#FFF8EE"/><path d="M96 243V249M106 243V249M134 243V249M144 243V249M120 214V246" stroke="#DCC7AC" stroke-width="2.500" stroke-linecap="round"/>${van('zokni')}${van('hatizsak')}${van('sal')}${van('kendo')}${van('erem')}${ful}<g transform="translate(240 0) scale(-1 1)">${ful}</g><path d="M120 54C162 54 190 80 192 112C194 144 164 168 120 168C76 168 46 144 48 112C50 80 78 54 120 54Z" fill="#E8893B"/><path d="M160 66C182 78 191 94 192 112C194 144 164 168 120 168C158 160 178 138 176 108C175 90 170 76 160 66Z" fill="#CC7029"/><path d="M120 55C112 55 111 74 108 91C104 108 82 112 78 131C76 154 97 166 120 166C143 166 164 154 162 131C158 112 136 108 132 91C129 74 128 55 120 55Z" fill="#FFF8EE"/>${van('csokor')}<circle cx="${szem[0]}" cy="${szem[1]}" r="9" fill="#2A1A10"/><circle cx="${szem[2]}" cy="${szem[3]}" r="9" fill="#2A1A10"/><circle cx="${szem[0] + 3}" cy="${szem[1] - 3}" r="3" fill="#fff"/><circle cx="${szem[2] + 3}" cy="${szem[3] - 3}" r="3" fill="#fff"/>${van('szemuveg')}${kedv === 'orul' ? '<path d="M110 148C110 166 130 166 130 148Z" fill="#EE7C88"/>' : ''}${kedv === 'ugat' ? '<path d="M104 144C104 170 136 170 136 144Z" fill="#7A2430"/><path d="M111 156C114 166 126 166 129 156Z" fill="#EE7C88"/>' : kedv === 'gondol' ? '<path d="M120 138V146M110 150H128" stroke="#2A1A10" stroke-width="3.500" stroke-linecap="round" fill="none"/>' : '<path d="M120 138V145M120 145C114 153 104 151 101 145M120 145C126 153 136 151 139 145" stroke="#2A1A10" stroke-width="3.500" stroke-linecap="round" fill="none"/>'}<path d="M106 126C106 118 134 118 134 126C134 134 125 139 120 139C115 139 106 134 106 126Z" fill="#2A1A10"/><path d="M113 124H121" stroke="#7D6A5E" stroke-width="3" stroke-linecap="round"/>${van('sapka')}${van('fejhallgato')}${van('labda')}${van('csont')}</svg>`;
 };
+const kovHolmi = () => { const k = RUHA.find(r => r[2] !== null && !megvan(r)); return k ? `<p class="halk">Még ${k[2] - S.pont} pont, és jön ${k[0] === 'erem' ? 'az' : 'a'} ${k[1].toLowerCase()}.</p>` : ''; };
 const megvan = r => r[2] === null ? !!S.zokni : S.pont >= r[2];
 const vedd = r => { const hely = RUHA.find(x => x[0] === r)[3]; S.visel = [...S.visel.filter(x => RUHA.find(y => y[0] === x)?.[3] !== hely), r]; };
 
@@ -50,6 +51,8 @@ const tanul = (id, jo) => { const e = S.ism[id], l = !e ? 0 : jo ? Math.min(3, e
 const pontot = n => { const e = S.pont, ma = napSzam(); S.pont += n; if (!S.napok.includes(ma)) S.napok = [...S.napok, ma].slice(-60); const uj = RUHA.filter(r => r[2] !== null && e < r[2] && S.pont >= r[2]); uj.forEach(r => vedd(r[0])); ment(); return uj; };
 const hanyadik = () => { const i = LECKE.findIndex(l => !l.proba && !S.kesz[l.id]); return i < 0 ? LECKE.length : i; };
 const egysegKesz = n => EGYSEGEK[n].l.every(l => S.kesz[l.id]);
+// kipróbáló mód: ha a lap beállítja, minden lépés nyitva van, és a tíz perc átugorható
+const NYITVA = !!window.MINDNYITVA;
 const leckekKesz = n => EGYSEGEK[n].l.every(l => l.proba || S.kesz[l.id]);
 const ujHolmi = uj => uj.map(r => `<p class="uj">Új holmi: ${r[1].toLowerCase()}. ${esc(S.nev)} már viseli is.</p>`).join('');
 
@@ -72,17 +75,17 @@ const ut = () => {
   let i0 = 0;
   $('utak').innerHTML = EGYSEGEK.map((e, en) => {
     const kezd = i0; i0 += e.l.length;
-    if (en > mostE) return `<section class="egyseg zarva"><h2>${en + 1}. ${e.cim}</h2><p class="kis">${e.le}</p></section>`;
+    if (en > mostE && !NYITVA) return `<section class="egyseg zarva"><h2>${en + 1}. ${e.cim}</h2><p class="kis">${e.le}</p></section>`;
     const P = e.l.map((_, i) => [k + ELT[(i + en * 2) % 7] * Math.min(1.15, w / 335), 44 + i * SORM]), eddig = Math.min(P.length - 1, Math.max(0, most - kezd)), pk = kutyaI >= kezd && kutyaI < kezd + P.length ? P[kutyaI - kezd] : null;
     return `<section class="egyseg"><h2>${en + 1}. ${e.cim}</h2><p class="halk kis">${e.le}</p><div class="ut" style="height:${P.length * SORM}px"><svg class="v" aria-hidden="true"><path d="${goru(P)}" fill="none" stroke="var(--vonal)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 17"/>${eddig ? `<path d="${goru(P.slice(0, eddig + 1))}" fill="none" stroke="var(--fo)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 17"/>` : ''}</svg>${e.l.map((l, j) => {
-      const i = kezd + j, kesz = S.kesz[l.id], nyitott = l.proba ? leckekKesz(en) : i <= most, oszt = kesz ? 'kesz' : i === most ? 'most' : l.proba && nyitott ? 'nyitott' : '';
+      const i = kezd + j, kesz = S.kesz[l.id], nyitott = NYITVA || (l.proba ? leckekKesz(en) : i <= most), oszt = kesz ? 'kesz' : i === most ? 'most' : nyitott && (l.proba || NYITVA) ? 'nyitott' : '';
       const jel = kesz ? JEL.pipa : l.ism ? JEL.ism : l.proba ? JEL.proba : e.l.slice(0, j + 1).filter(x => x.f).length;
       return `<button class="cs ${oszt}" data-l="${i}" style="left:${P[j][0]}px;top:${P[j][1] - 35}px" ${nyitott ? '' : 'aria-disabled="true"'}><b>${jel}</b><span>${l.cim}${l.proba && S.fut[l.id] ? '<br>folyamatban' : ''}</span></button>`; }).join('')}${pk ? `<div class="utKutya" style="top:${pk[1] - 40}px;left:${pk[0] > k + 10 ? pk[0] - 168 : pk[0] + 62}px">${kutya('nyugi')}</div>` : ''}</div></section>`; }).join('') + (most >= LECKE.length ? `<section class="egyseg vegig"><h2>Végigértél az összes leckén.</h2><p>Az ismétlések ezután is jönnek, egyre ritkábban. A terved ${esc(S.nev)} oldalán találod.</p></section>` : '');
 };
 $('utak').onclick = e => {
   const b = e.target.closest('[data-l]'); if (!b) return; const i = +b.dataset.l, l = LECKE[i];
-  if (l.proba) return leckekKesz(l.e) ? probaNyit(l.id) : kerdez('A próba a leckék után jön', 'Előbb menj végig a fejezet leckéin, abból tudod majd, mit kell csinálni.', 'Rendben');
-  if (i > hanyadik()) return kerdez('Ez később nyílik meg', 'Előbb jöjjön a kékkel jelölt lecke. Egy lecke nagyjából három perc.', 'Rendben');
+  if (l.proba) return NYITVA || leckekKesz(l.e) ? probaNyit(l.id) : kerdez('A próba a leckék után jön', 'Előbb menj végig a fejezet leckéin, abból tudod majd, mit kell csinálni.', 'Rendben');
+  if (i > hanyadik() && !NYITVA) return kerdez('Ez később nyílik meg', 'Előbb jöjjön a kékkel jelölt lecke. Egy lecke nagyjából három perc.', 'Rendben');
   indit(l.id);
 };
 $('esed').onclick = () => indit('napi');
@@ -117,7 +120,7 @@ const skala = (a, b, id = 'cs', v = 5) => `<div class="sk"><output id="${id}O">$
 const skalaKot = (id = 'cs') => { const r = $(id); r.oninput = () => { $(id + 'O').textContent = r.value; r.style.setProperty('--sz', r.value * 10 + '%'); }; };
 const DOBOZ = '<svg viewBox="0 0 200 170" width="200" aria-hidden="true"><ellipse cx="100" cy="158" rx="80" ry="8" fill="#172033" opacity=".12"/><rect x="34" y="66" width="132" height="90" rx="8" fill="#2447C9"/><path d="M130 66H158Q166 66 166 74V148Q166 156 158 156H130Z" fill="#16309A"/><rect x="24" y="44" width="152" height="30" rx="8" fill="#3D62E8"/><rect x="88" y="44" width="24" height="112" fill="#F0B429"/><path d="M100 44C76 40 62 16 78 12C92 8 100 30 100 44C100 30 108 8 122 12C138 16 124 40 100 44Z" fill="none" stroke="#F0B429" stroke-width="9" stroke-linejoin="round"/></svg>';
 const nevek = id => (S.rolam[id] || []).map(i => TOBB[id]?.e[i]).filter(x => x && !/^Nem /.test(x));
-const tervKartya = () => [['Itt érzem', 'hol'], ['Ez vált be', 'eszk'], ['Közben ezt csinálom', 'kozben'], ['Ezt mondom magamnak', 'mondat'], ['Nekik szólhatok', 'ember']].filter(x => nevek(x[1]).length).map(x => `<div><small>${x[0]}</small>${nevek(x[1]).map(y => `<p>${esc(y)}</p>`).join('')}</div>`).join('');
+const tervKartya = () => [['Ez vált be', 'eszk'], ['Közben ezt csinálom', 'kozben'], ['Ezt mondom magamnak', 'mondat']].filter(x => nevek(x[1]).length).map(x => `<div><small>${x[0]}</small>${nevek(x[1]).map(y => `<p>${esc(y)}</p>`).join('')}</div>`).join('');
 const FEL = {
   info(f, t) { t.innerHTML = `<div class="info">${f.kep ? KEP[f.kep] : `<div class="k">${kutya(f.k)}</div>`}<h1 tabindex="-1">${esc(nevvel(f.c))}</h1>${f.s.map(p => `<p>${esc(nevvel(p))}</p>`).join('')}</div>`; gomb('Tovább', true, tovabb); },
   val(f, t) {
@@ -153,7 +156,7 @@ const FEL = {
   },
   tobb(f, t) {
     const v = new Set(S.rolam[f.id] || []); t.innerHTML = fej(f.k, f.kis || 'Rólad szól, nincs rossz válasz. Többet is jelölhetsz.') + `<div class="v">${f.e.map((x, i) => `<button class="o" aria-pressed="${v.has(i)}">${esc(x)}</button>`).join('')}</div>`; const b = qa('.o', t);
-    const el = () => { S.rolam[f.id] = [...v].sort((a, c) => a - c); ment(); b.forEach(x => x.disabled = true); kesz(f.kis ? 'Rendben' : 'Megjegyeztem', f.m); };
+    const el = () => { if (!f.kis) S.rolam[f.id] = [...v].sort((a, c) => a - c); ment(); b.forEach(x => x.disabled = true); kesz(f.kis ? 'Rendben' : 'Megjegyeztem', f.m); };
     b.forEach((x, i) => x.onclick = () => { v.has(i) ? v.delete(i) : v.add(i); x.setAttribute('aria-pressed', v.has(i)); gomb('Kész', v.size > 0, el); }); gomb('Kész', v.size > 0, el);
   },
   skala(f, t) { t.innerHTML = fej(f.k, 'Rólad szól, nincs rossz válasz.') + `<div class="info">${skala(f.a, f.b)}</div>`; skalaKot(); gomb('Kész', true, () => { $('cs').disabled = true; kesz(`Megvan: ${$('cs').value}`, f.m); }); },
@@ -185,7 +188,7 @@ const FEL = {
 const vege = () => {
   const id = L.id, l = LECKE.find(x => x.id === id), elso = l && !S.kesz[id], p = !l ? 8 : elso ? (l.ism ? 8 : 10) : 4; if (l) S.kesz[id] = 1;
   const uj = pontot(p), egyseg = elso && leckekKesz(l.e); sav(100); lab();
-  $('lTest').innerHTML = `<div class="veg"><div class="k">${kutya('orul')}</div><h1 tabindex="-1">${!l ? 'Megvan a mai ismétlés!' : egyseg ? `Végigmentél a${[0, 4].includes(l.e) ? 'z' : ''} ${l.e + 1}. fejezeten!` : 'Kész a lecke!'}</h1><p style="font-size:19px;font-weight:700">+${p} pont</p>${ujHolmi(uj)}${egyseg ? `<p class="halk">Megnyílt a fejezet próbája${l.e < EGYSEGEK.length - 1 ? ', és mehetsz tovább a következő fejezetre is' : ''}.</p>` : ''}</div>`;
+  $('lTest').innerHTML = `<div class="veg"><div class="k">${kutya('orul')}</div><h1 tabindex="-1">${!l ? 'Megvan a mai ismétlés!' : egyseg ? `Végigmentél a${[0, 4].includes(l.e) ? 'z' : ''} ${l.e + 1}. fejezeten!` : 'Kész a lecke!'}</h1><p style="font-size:19px;font-weight:700">+${p} pont</p>${ujHolmi(uj)}${egyseg || uj.length ? '' : kovHolmi()}${egyseg ? `${EGYSEGEK[l.e].trukk ? `<p>Új trükk: <b>${EGYSEGEK[l.e].trukk}</b></p>` : ''}<p class="halk">${l.e < EGYSEGEK.length - 1 ? 'A próbában ki is próbálhatod, de mehetsz tovább a következő fejezetre is.' : 'Megnyílt az utolsó próba.'}</p>` : ''}</div>`;
   gomb('Vissza az úthoz', true, () => { zar(); ful('ut'); }); fokusz($('lTest').querySelector('h1'));
 };
 const zar = () => { L = null; $('lecke').hidden = true; frissit(); };
@@ -199,20 +202,19 @@ const pGomb = (t, ok, f, t2, f2) => { $('pG').textContent = t; $('pG').disabled 
 const probaNyit = id => { P = LECKE.find(l => l.id === id); $('proba').hidden = false; probaRajz(); };
 const probaZar = () => { clearInterval(pOra); P = null; $('proba').hidden = true; frissit(); };
 $('pKi').onclick = probaZar;
-const futasok = () => { const r = S.prob[P.id] || []; return r.length && P.proba.b ? `<div class="futas">${r.slice(-3).map(x => `<div class="meres"><span>${x.a} → ${x.b}</span><div aria-hidden="true"><i style="width:${x.a * 10}%"></i><i style="width:${x.b * 10}%"></i></div></div>`).join('')}</div>` : ''; };
 const probaRajz = () => {
   clearInterval(pOra); const p = P.proba, id = P.id, t = $('pTest'), fut = S.fut[id], db = p.db || 1, eddig = (S.prob[id] || []).length; t.scrollTop = 0;
   if (fut) return probaFut();
-  if (p.perc && S.orak[0] === napSzam() && S.orak[1] >= 4) { t.innerHTML = `<div class="info"><div class="k">${kutya('gondol')}</div><h1 tabindex="-1">Mára ennyi elég</h1><p>Ma már négyszer mértél. A túl sok mérés is ellenőrizgetés, és az hangosabbra állítja a riasztót. Holnap újra itt lesz.</p></div>`; pGomb('Rendben', true, probaZar); return; }
+  if (!NYITVA && p.perc && S.orak[0] === napSzam() && S.orak[1] >= 4) { t.innerHTML = `<div class="info"><div class="k">${kutya('gondol')}</div><h1 tabindex="-1">Mára ennyi elég</h1><p>Ma már négyszer mértél. A túl sok mérés is ellenőrizgetés, és az hangosabbra állítja a riasztót. A trükkök telefon nélkül is működnek.</p></div>`; pGomb('Rendben', true, probaZar); return; }
   const lep = TOBB.letra.e, sajat = new Set(S.rolam.letra || []), sorrend = lep.map((_, i) => i).sort((a, b) => sajat.has(b) - sajat.has(a)); let v = null;
-  t.innerHTML = `<h1 tabindex="-1">${p.k}</h1>${S.kesz[id] ? '<p class="uj">Ezt a próbát már teljesítetted. Újra is megcsinálhatod.</p>' : ''}${p.s.map(x => `<p>${x}</p>`).join('')}${p.lista ? `<ol>${p.lista.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}${db > 1 && !S.kesz[id] ? `<p style="font-weight:700">${eddig ? `Eddig ${eddig} megvan a ${db}-ból.` : ''}</p>` : ''}${futasok()}${p.lepes ? `<h2>Melyik legyen?</h2><div class="v">${sorrend.map(i => `<button class="o" data-i="${i}" aria-pressed="false">${lep[i]}</button>`).join('')}</div>` : ''}${p.a ? `<h2>${p.a.k}</h2>${skala(p.a.a, p.a.b, 'pa')}` : ''}`;
+  const esz = EGYSEGEK[P.e].trukk; t.innerHTML = `<div>${esz && esz !== p.k ? `<p class="halk kis">Trükk: ${esz}</p>` : ''}<h1 tabindex="-1">${p.k}</h1></div>${S.kesz[id] ? '<p class="uj">Ezt a próbát már teljesítetted. Bármikor újra elindíthatod.</p>' : ''}${p.s.map(x => `<p>${x}</p>`).join('')}${p.lista ? `<ol>${p.lista.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}${p.csip ? `<div class="otlet" style="justify-content:flex-start">${p.csip.map(x => `<span>${x}</span>`).join('')}</div>` : ''}${db > 1 && !S.kesz[id] ? `<p style="font-weight:700">${eddig ? `Eddig ${eddig} megvan a ${db}-ból.` : ''}</p>` : ''}${p.lepes ? `<h2>Melyik legyen?</h2><div class="v">${sorrend.map(i => `<button class="o" data-i="${i}" aria-pressed="false">${lep[i]}</button>`).join('')}</div>` : ''}${p.a ? `<h2>${p.a.k}</h2>${skala(p.a.a, p.a.b, 'pa')}` : ''}`;
   if (p.a) skalaKot('pa'); const ok = () => pGomb(p.perc ? 'Indul a tíz perc' : 'Belevágok', !p.lepes || v !== null, () => { S.fut[id] = { a: p.a ? +$('pa').value : null, l: v, kezd: Date.now(), o: kever(OTLET).slice(0, 4) }; if (p.perc) { const m = napSzam(); S.orak = [m, (S.orak[0] === m ? S.orak[1] : 0) + 1]; } ment(); probaRajz(); fokusz(t.querySelector('h1')); }, 'Majd később', probaZar);
   qa('.o', t).forEach(b => b.onclick = () => { v = +b.dataset.i; qa('.o', t).forEach(y => y.setAttribute('aria-pressed', y === b)); ok(); }); ok(); fokusz(t.querySelector('h1'));
 };
 const probaFut = () => {
   const p = P.proba, id = P.id, f = S.fut[id], t = $('pTest'), veg = f.kezd + (p.perc || 0) * 6e4, le = () => { delete S.fut[id]; ment(); probaRajz(); };
   if (Date.now() < veg) {
-    t.innerHTML = `<div class="info"><h1 tabindex="-1" style="text-align:center">Csinálj közben valami mást!</h1><div class="szam" id="ora" role="timer">${ora(veg - Date.now())}</div><div class="otlet">${f.o.map(x => `<span>${x}</span>`).join('')}</div><p style="text-align:center">Lezárhatod a telefont, itt megvár. Nem kell figyelned az órát.</p></div>`; pGomb('Várok…', false, null, 'Mégsem most', le);
+    t.innerHTML = `<div class="info"><h1 tabindex="-1" style="text-align:center">Csinálj közben valami mást!</h1><div class="szam" id="ora" role="timer">${ora(veg - Date.now())}</div><div class="otlet">${f.o.map(x => `<span>${x}</span>`).join('')}</div><p style="text-align:center">Lezárhatod a telefont, itt megvár. Nem kell figyelned az órát.</p></div>`; NYITVA ? pGomb('Átugrom a tíz percet', true, () => { f.kezd = Date.now() - p.perc * 60000; ment(); probaFut(); }, 'Mégsem most', le) : pGomb('Várok…', false, null, 'Mégsem most', le);
     pOra = setInterval(() => { if (!P) return clearInterval(pOra); if (Date.now() >= veg) { clearInterval(pOra); probaFut(); } else if ($('ora')) $('ora').textContent = ora(veg - Date.now()); }, 1000); return;
   }
   const utan = () => {
@@ -221,13 +223,13 @@ const probaFut = () => {
     if (p.b) skalaKot('pb'); const ok = () => pGomb('Kész', p.b || v !== null, () => probaVege(p.b ? { a: f.a, b: +$('pb').value, l: f.l } : { v })); qa('.o', t).forEach(b => b.onclick = () => { v = +b.dataset.i; qa('.o', t).forEach(y => y.setAttribute('aria-pressed', y === b)); ok(); }); ok(); fokusz(t.querySelector('h1'));
   };
   if (p.perc) return utan();
-  t.innerHTML = `<div class="info"><div class="k">${kutya('orul')}</div><h1 tabindex="-1">${f.l !== null && f.l !== undefined ? TOBB.letra.e[f.l] : p.k}</h1>${p.lista ? `<ol>${p.lista.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}<p>Tedd le a telefont, és csináld meg, amikor eljön az ideje. Ez itt megvár, akár napokig is.</p></div>`; pGomb('Megcsináltam', true, utan, 'Mégsem most', le);
+  t.innerHTML = `<div class="info"><div class="k">${kutya('orul')}</div><h1 tabindex="-1">${f.l !== null && f.l !== undefined ? TOBB.letra.e[f.l] : p.k}</h1>${p.lista ? `<ol>${p.lista.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}${p.csip ? `<div class="otlet" style="justify-content:flex-start">${p.csip.map(x => `<span>${x}</span>`).join('')}</div>` : ''}<p>Tedd le a telefont, és csináld meg, amikor eljön az ideje. Ez itt megvár, akár napokig is.</p></div>`; pGomb('Megcsináltam', true, utan, 'Mégsem most', le);
 };
 const probaVege = r => {
   const p = P.proba, id = P.id, db = p.db || 1, volt = S.kesz[id]; delete S.fut[id]; S.prob[id] = [...(S.prob[id] || []), { ...r, nap: napSzam() }].slice(-20); const n = S.prob[id].length;
   if (n >= db) S.kesz[id] = 1; const pt = volt ? 0 : Math.round(15 / db), uj = pontot(pt), most = !volt && S.kesz[id];
   const sz = p.mod === 'csokken' ? (r.b < r.a ? 'Csökkent, pedig nem kellett elzavarnod. Az idő és a más elfoglaltság is dolgozott.' : r.b === r.a ? 'Ugyanannyi. Ilyen is van. Közben mégis csináltál valami mást, és ment.' : 'Most erősebb. Ez is előfordul, és a próba így is érvényes. Ha nehéz, szólj egy felnőttnek.') : p.mod === 'josl' ? (r.b < r.a ? 'Könnyebb volt, mint vártad. A riasztó túl nagyot tippelt.' : r.b === r.a ? 'Pont ilyennek jósoltad, és megcsináltad.' : 'Nehezebb volt, mint vártad, és mégis megcsináltad. Ez ér a legtöbbet.') : p.zaro;
-  $('pTest').innerHTML = `<div class="veg"><div class="k">${kutya('orul')}</div><h1 tabindex="-1">${p.b ? `${r.a} → ${r.b}` : 'Megcsináltad!'}</h1><p>${sz}</p>${pt ? `<p style="font-size:19px;font-weight:700">+${pt} pont</p>` : ''}${!S.kesz[id] ? `<p class="uj">Még ${db - n} lépés van hátra. Nem kell ma.</p>` : ''}${most ? `<p class="uj">Új jelvény: ${EGYSEGEK[P.e].jelveny}</p>` : ''}${ujHolmi(uj)}</div>`; pGomb('Vissza az úthoz', true, () => { probaZar(); ful('ut'); }); fokusz($('pTest').querySelector('h1'));
+  $('pTest').innerHTML = `<div class="veg"><div class="k">${kutya('orul')}</div><h1 tabindex="-1">${p.b ? `${r.a} → ${r.b}` : 'Megcsináltad!'}</h1><p>${sz}</p>${pt ? `<p style="font-size:19px;font-weight:700">+${pt} pont</p>` : ''}${!S.kesz[id] ? `<p class="uj">Még ${db - n} lépés van hátra. Nem kell ma.</p>` : ''}${most ? `<p class="uj">Új jelvény: ${EGYSEGEK[P.e].jelveny}</p>` : ''}${ujHolmi(uj)}${most && p.perc ? '<p class="halk">Ha máskor is jól jönne, az úton bármikor újra elindíthatod.</p>' : ''}</div>`; pGomb('Vissza az úthoz', true, () => { probaZar(); ful('ut'); }); fokusz($('pTest').querySelector('h1'));
 };
 
 /* ---------- a kutya oldala ---------- */
@@ -241,7 +243,7 @@ const kutyaFul = () => {
 $('dobozG').onclick = () => { S.doboz = 'nyitva'; S.zokni = 1; vedd('zokni'); ment(); kutyaFul(); kerdez('Egy pár zokni!', `${S.nev} már viseli is. Kibírtad, hogy nem tudtad, és közben semmi baj nem lett belőle.`, 'Szuper'); };
 $('ruhak').onclick = e => { const b = e.target.closest('[data-r]'); if (!b || b.disabled) return; const r = b.dataset.r; if (S.visel.includes(r)) S.visel = S.visel.filter(x => x !== r); else vedd(r); ment(); kutyaFul(); };
 $('knev').onchange = e => { S.nev = e.target.value.trim() || 'Zsemle'; ment(); frissit(); kutyaFul(); };
-$('mutat').onclick = () => { $('mutato').hidden = false; fokusz($('mutato').querySelector('h1')); }; $('mKi').onclick = () => $('mutato').hidden = true;
+$('tervAt').onclick = () => indit('f5');
 $('torol').onclick = () => kerdez('Biztosan elölről kezded?', 'Minden pont, lecke és próba törlődik. Ezt nem lehet visszacsinálni.', 'Megtartom', 'Mindent törlök', null, () => { S = tiszta(); ment(); ful('ut'); udv(); });
 
 /* ---------- váltás ---------- */
@@ -254,7 +256,7 @@ const ful = n => {
 $('tabok').onclick = e => { const b = e.target.closest('[data-ful]'); if (b) { ful(b.dataset.ful); fokusz($('f-' + mostFul).querySelector('h1')); } };
 
 /* ---------- bemutatkozás ---------- */
-const UDV = [['Szia! Ő itt Zsemle.', 'Az edzőtársad. Nagy a füle, rövid a lába, és minden postásra ugat.', 'orul', 'Szia, Zsemle!'], ['Ez itt egy edzésterv.', 'Megtanulod, mi történik benned, amikor szorongsz vagy betegségtől félsz, és azt is, mit tehetsz ilyenkor. Egy lecke három perc.', 'gondol', 'Értem'], ['A te tempódban megy.', 'Pontot nem lehet elveszíteni, és nem baj, ha kihagysz egy napot. Amit itt beírsz, ezen a telefonon marad.', 'nyugi', 'Kezdjük!']];
+const UDV = [['Szia! Ő itt Zsemle.', 'Az edzőtársad. Nagy a füle, rövid a lába, és minden postásra ugat.', 'orul', 'Szia, Zsemle!'], ['Ti ketten egy csapat vagytok.', 'Rövid leckékben trükköket tanulsz arra, mit kezdj az aggódással. Minden leckéért pont jár, a pontokból pedig Zsemle új holmikat kap.', 'orul', 'Értem'], ['A te tempódban megy.', 'Egy lecke nagyjából három perc. Pontot nem lehet elveszíteni, és nem baj, ha kihagysz egy napot.', 'nyugi', 'Kezdjük!']];
 const udv = () => { const i = S.udv; if (i >= UDV.length) { $('udv').hidden = true; return; } $('udv').hidden = false; $('uK').innerHTML = kutya(UDV[i][2], []); $('uC').textContent = UDV[i][0]; $('uS').textContent = UDV[i][1]; $('uG').textContent = UDV[i][3]; $('uP').innerHTML = UDV.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join(''); fokusz($('uC')); };
 $('uG').onclick = () => { S.udv++; ment(); udv(); };
 

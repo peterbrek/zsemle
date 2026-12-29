@@ -1,8 +1,8 @@
 # Zsemle
 
-Tanulási út gyerekeknek a szorongásról, telefonra: rövid leckék, ismétlés és próbák, egy corgi edzőtárssal.
+Játék gyerekeknek, telefonra: rövid leckékben trükköket tanulnak az aggódás ellen, a pontokból pedig egy corgi kap új holmikat.
 
-Egyetlen statikus weboldal, szerver és fiók nélkül. Az első megnyitás után internet nélkül is működik. Amit a gyerek beír, csak a saját telefonján tárolódik.
+Egyetlen statikus weboldal, szerver és fiók nélkül. Az első megnyitás után internet nélkül is működik. A haladás csak a telefonon tárolódik.
 
 A tananyag a kognitív viselkedésterápia módszereire épül. Terápiát, orvost és pszichológust nem helyettesít.
 

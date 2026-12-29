@@ -15,7 +15,7 @@
 const EGYSEGEK = [
 
 /* ================================================================= 1 */
-{ cim: 'Mi történik ilyenkor?', le: 'Hogyan működik a szorongás, és miért érzed a testedben.', jelveny: 'Riasztásismerő', l: [
+{ cim: 'Mi történik ilyenkor?', le: 'Hogyan működik a szorongás, és miért érzed a testedben.', jelveny: 'Riasztásismerő', trukk: 'Számot adok neki', l: [
   { id: 'l1', cim: 'A riasztórendszer', f: [
     { t: 'info', c: 'Van egy riasztód', s: ['A szorongás nem hiba benned. Az agyad riasztórendszere, és mindenkinek van ilyen.', 'Arra való, hogy gyorsan megvédjen.'], k: 'nyugi' },
     { t: 'val', id: '1a', k: 'Dudál melletted egy autó, és félreugrasz, mielőtt gondolkodnál. Mi történt?', j: 'A riasztó gyorsabb volt a gondolkodásnál', r: ['Megijedtem, mert gyáva vagyok', 'Véletlenül épp a jó irányba ugrottam el onnan'], m: 'Pont erre való: előbb cselekszik, és csak utána gondolkodik.' },
@@ -29,13 +29,13 @@ const EGYSEGEK = [
     { t: 'par', k: 'Melyik mit csinál riasztáskor?', e: [['Szív', 'gyorsabban ver'], ['Tüdő', 'szaporábban lélegzik'], ['Gyomor', 'lassabban emészt'], ['Tenyér', 'izzadni kezd']], m: 'Mind a futásra készít fel. A gyomornak ilyenkor várnia kell.' },
     { t: 'val', id: '2b', k: 'Dolgozat előtt fáj a hasad. Mi lehet az egyik oka?', j: 'A riasztás lelassította az emésztésemet', r: ['Semmi, csak képzelem az egész fájdalmat', 'Biztosan beteg vagyok'], m: 'Az ilyen hasfájás valódi, nem képzeled. De nem minden hasfájás jelent betegséget.' },
     { t: 'igaz', id: '2c', k: 'Ha a szorongástól fáj a hasam, az nem is igazi fájdalom.', j: false, m: 'Igazi. Az agyat és a gyomrot idegek kötik össze, ezért a riasztást a hasadban is érezheted.' },
-    { t: 'tobb', id: 'hol', k: 'Te hol szoktad érezni a riasztást?', e: ['A hasamban', 'A mellkasomban', 'A torkomban', 'A fejemben', 'A kezemben, lábamban', 'Nem tudom'], m: 'Jó ismerni a saját jeleidet. Így hamarabb észreveszed: ez most lehet a riasztó.' },
+    { t: 'tobb', id: 'hol', kis: 'Többet is jelölhetsz.', k: 'Hol érezheti valaki a riasztást?', e: ['A hasában', 'A mellkasában', 'A torkában', 'A fejében', 'A kezében, lábában'], m: 'Bármelyik jó. Van, akinél a has szól először, és van, akinél a torok.' },
     { t: 'val', id: '2d', k: 'Erősen fáj valamid, vagy nem akar elmúlni. Mi a jó lépés?', j: 'Szólok egy felnőttnek, és rábízom a döntést', r: ['Rákeresek a neten', 'Egész nap figyelem, hogy mikor lesz rosszabb'], m: 'A felnőtt dolga eldönteni, kell-e orvos. A keresgélés és a figyelgetés csak hangosabbra állítja a riasztót.' } ] },
   { id: 'r1', cim: 'Ismétlés', ism: ['1a', '1b', '1d', '1e', '2b', '2c', '2d'] },
   { id: 'l3', cim: 'Adj neki számot', f: [
     { t: 'info', c: '0-tól 10-ig', s: ['Ha számot adsz a riasztásnak, máris kívülről nézed.', '0: teljesen nyugodt vagy. 10: ennél erősebbet nem tudsz elképzelni.'], k: 'nyugi' },
     { t: 'sor', k: 'Rakd sorba, a leggyengébbel kezdd!', e: ['Nyugodt vagyok', 'Kicsit feszült vagyok', 'Nehéz másra figyelnem', 'Alig bírom'], m: 'A skála a tiéd. Másnak ugyanaz a helyzet lehet 2-es vagy 8-as is.' },
-    { t: 'skala', k: 'Mennyi most nálad?', a: 'nyugodt', b: 'a legerősebb', m: 'Nincs jó vagy rossz szám. Az is hasznos, ha most alacsony: ehhez tudod majd hasonlítani.' },
+    { t: 'skala', k: 'Próbáld ki valami máson! Mennyire vagy most álmos?', a: 'semennyire', b: 'mindjárt alszom', m: 'Ennyi az egész. A riasztásnak ugyanígy adsz számot.' },
     { t: 'info', c: 'Magától is csökken', s: ['Az adrenalin lebomlik, ezért a riasztás egy idő után általában akkor is gyengül, ha nem csinálsz semmit.', 'Nem kell elzavarnod. Elég kivárnod.'], kep: 'gorbe' },
     { t: 'val', id: '3b', k: 'Miért jó tíz perc múlva újra megmérni?', j: 'Mert látom, hogyan változik', r: ['Mert addigra biztosan nulla lesz', 'Mert így többet gondolok rá'], m: 'Lehet, hogy sokat csökken, lehet, hogy keveset. Mindkettőből tanulsz.' },
     { t: 'val', id: '3c', k: 'A riasztásod 7-es, és épp társasozol. Mit csinálj?', j: 'Játszom tovább, közben szólhat', r: ['Abbahagyom, amíg nulla nem lesz', 'Mindenkit megkérdezek, baj van-e'], m: 'Nem kell megvárni a nullát. Ha folytatod, az agyad megtanulja, hogy a riasztással együtt is megy.' } ] },
@@ -49,15 +49,15 @@ const EGYSEGEK = [
   { id: 'l5', cim: 'A kör', f: [
     { t: 'info', c: 'Kicsiből nagy', s: ['A gondolatok és a riasztó fel tudják erősíteni egymást. Ha ismered ezt a kört, ki is tudsz lépni belőle.'], k: 'nyugi' },
     { t: 'sor', k: 'Rakd sorba, hogyan nő meg!', e: ['Furcsát érzek a hasamban', 'Mi van, ha beteg vagyok?', 'Hangosabban szól a riasztó', 'Még jobban fáj a hasam'], m: 'És kezdődik elölről. Ettől tűnik úgy, mintha egyre nagyobb lenne a baj.' },
-    { t: 'val', id: '5b', k: 'Hol lehet kilépni a körből?', j: 'Bárhol', r: ['Csak a legelején', 'Sehol'], m: 'Elég egyetlen ponton mást csinálni. A következő fejezetekben minden ponthoz kapsz egy eszközt.' },
+    { t: 'val', id: '5b', k: 'Hol lehet kilépni a körből?', j: 'Bárhol', r: ['Csak a legelején', 'Sehol'], m: 'Elég egyetlen ponton mást csinálni. Hogy mit, azt lépésről lépésre megtanulod.' },
     { t: 'szet', k: 'Erősíti a kört, vagy gyengíti?', a: 'Erősíti', b: 'Gyengíti', e: [['Rákeresek a neten', 0], ['Számot adok a riasztásnak', 1], ['Ötödször is megkérdezem: ugye nem vagyok beteg?', 0], ['Folytatom, amit elkezdtem', 1]], m: 'Ami erősíti, az pár percre megnyugtat. Ezért nehéz abbahagyni.' },
     { t: 'val', id: '5d', k: 'Szóltál, hogy fáj a hasad. Egy felnőtt megnézte, és azt mondta, várjatok. Mi a következő lépés?', j: 'Várok, és csak akkor szólok újra, ha változik valami', r: ['Öt percenként megkérdezem, hogy szerinte mi lehet a bajom', 'Titokban utánanézek'], m: 'Egyszer szólni fontos. Ha változik valami, szólj újra. A többi kérdés már a riasztóé.' },
-    { t: 'info', c: 'Vége az első fejezetnek', s: ['A leckék után mindig jön egy próba a telefonon kívül. Akkor csinálod meg, amikor jólesik.', 'A következő fejezet közben is nyitva van.'], k: 'orul' } ] },
+    { t: 'info', c: 'Megvan az első trükköd', s: ['Számot adsz a riasztásnak, és közben csinálod tovább a dolgod. Ehhez később telefon sem kell.', 'Öt fejezetben öt ilyen trükköt tanulsz. Mindegyiket ki is próbálod egy próbában, a valóságban.'], k: 'orul' } ] },
   { id: 'p1', cim: 'Próba: mérd meg!', proba: { k: 'Mérd meg!', s: ['Adj számot a riasztásnak, csinálj tíz percig valami mást, aztán mérd meg újra.', 'Akkor is jó, ha most nyugodt vagy.'], a: { k: 'Mennyire erős most?', a: 'nyugodt', b: 'a legerősebb' }, perc: 10, b: { k: 'És most mennyire erős?', a: 'nyugodt', b: 'a legerősebb' }, mod: 'csokken' } }
 ] },
 
 /* ================================================================= 2 */
-{ cim: 'Gondolat vagy tény?', le: 'Hogyan vedd észre, ha a fejed ijesztget, és mit kezdj vele.', jelveny: 'Nyomozó', l: [
+{ cim: 'Gondolat vagy tény?', le: 'Hogyan vedd észre, ha a fejed ijesztget, és mit kezdj vele.', jelveny: 'Nyomozó', trukk: 'Tényellenőrzés', l: [
   { id: 'b1', cim: 'Nem minden gondolat igaz', f: [
     { t: 'info', c: 'Egész nap jönnek', s: ['Az agyad folyton gyártja a gondolatokat. Van köztük okos, vicces, és van, ami egyszerűen téves.', 'Tény az, amit ellenőrizni lehet. Gondolat az, amit a fejed hozzátesz.'], k: 'gondol' },
     { t: 'val', id: 'b1a', k: 'Melyik tény?', j: 'Fáj a hasam', r: ['Beteg leszek holnapra', 'Elrontom a dolgozatot'], m: 'A hasfájást most érzed, ez tény. A másik kettő jóslat arról, ami még meg sem történt.' },
@@ -72,7 +72,7 @@ const EGYSEGEK = [
     { t: 'val', id: 'b2b', k: '„Csuklok. Ez biztos valami nagyon komoly dolog.” Melyik csapda?', j: 'Felnagyítás', r: ['Mi van, ha-lánc', 'Egyik sem, ez tény'], m: 'A csuklás tény. A „nagyon komoly dolog” már a nagyítás.' },
     { t: 'val', id: 'b2c', k: '„Mi van, ha elkésünk? És ha lemaradok? És ha kinevetnek?” Melyik csapda?', j: 'Mi van, ha-lánc', r: ['Egyik sem, ez tény', 'Egyik sem, ez egy jó terv'], m: 'Ha a harmadik „mi van, ha” is megérkezett, az már lánc. Itt érdemes megállni.' },
     { t: 'val', id: 'b2d', k: '„Úgyis rosszul leszek az osztálykiránduláson.” Melyik csapda?', j: 'Jóslás', r: ['Mi van, ha-lánc', 'Egyik sem, ez tény'], m: 'A holnapot senki sem látja előre. A riasztó sem.' },
-    { t: 'tobb', id: 'csapda', k: 'Te melyikbe szoktál beleesni?', e: ['Jóslás', 'Felnagyítás', 'Mi van, ha-lánc', 'Nem tudom'], m: 'A saját csapdádat ismerni nagy előny. Legközelebb gyorsabban kiszúrod.' },
+    { t: 'val', id: 'b2f', k: '{nev} meglátja a bőröndöt: „Biztosan itthon hagynak.” Melyik csapda?', j: 'Jóslás', r: ['Mi van, ha-lánc', 'Egyik sem, ez tény'], m: 'Pedig a póráza már be van csomagolva.' },
     { t: 'val', id: 'b2e', k: 'Észrevetted, hogy csapdában vagy. Mi a jó lépés?', j: 'Megnevezem: ez most jóslás', r: ['Leszidom magam érte', 'Végiggondolom az összes rossz lehetőséget'], m: 'A megnevezés már fél siker. A folytatás a következő lecke.' } ] },
   { id: 'b3', cim: 'Nyomozz!', f: [
     { t: 'info', c: 'Gondolkodj úgy, mint egy nyomozó', s: ['Egy jó nyomozó nem hisz el mindent, de nem is legyint. Megnézi, mi szól a gondolat mellett, és mi szól ellene.'], k: 'gondol' },
@@ -87,7 +87,7 @@ const EGYSEGEK = [
     { t: 'val', id: 'b4a', k: 'Apa húsz percet késik. Mit mond először a riasztó?', j: 'Baja esett', r: ['Dugóban ül', 'Tovább tartott a munkája'], m: 'Pedig a másik kettő jóval gyakoribb. A riasztó nem számol, csak kiált.' },
     { t: 'igaz', id: 'b4c', k: 'Ha valami lehetséges, akkor valószínű is.', j: false, m: 'Lehetséges, hogy holnap egy zsiráf áll a suli előtt. Csak nem túl valószínű.' },
     { t: 'val', id: 'b4d', k: 'Mit jelent, hogy valami nem valószínű?', j: 'Ritkán fordul elő', r: ['Soha nem fordulhat elő', 'Velem biztosan megtörténik'], m: 'Nem nulla, de kicsi. Ilyen dolgokkal élünk együtt minden nap.' },
-    { t: 'skala', k: 'Gondolj egy régi jóslatodra, ami rosszat ígért. Mennyire lett olyan rossz?', a: 'egyáltalán nem', b: 'pont olyan', m: 'Előfordul, hogy valami tényleg rosszul alakul. De a legtöbb jóslat nem válik be, és azokat gyorsan elfelejtjük.' },
+    { t: 'val', id: 'b4f', k: 'Százszor csengetett a postás, és {nev} százszor betörőt jósolt. Hányszor lett igaza?', j: 'Egyszer sem', r: ['Mind a százszor', 'Nagyjából ötvenszer'], m: 'A riasztó is így tippel: sokszor és hangosan. Ettől még nem lesz gyakran igaza.' },
     { t: 'val', id: 'b4e', k: 'Melyik kérdés segít a legtöbbet?', j: 'Mi a legvalószínűbb?', r: ['Mi a legrosszabb?', 'Miért pont én?'], m: 'A legrosszabbat a riasztó úgyis elmondja. Neked a legvalószínűbbre érdemes rákérdezni.' } ] },
   { id: 'b5', cim: 'Mit mondanál egy barátodnak?', f: [
     { t: 'info', c: 'Magaddal is lehetsz rendes', s: ['Ha egy barátod aggódik, nem kiabálsz vele, és nem is ijesztgeted. Okosan és kedvesen beszélsz hozzá.', 'Ugyanezt magaddal is megteheted.'], k: 'nyugi' },
@@ -96,14 +96,14 @@ const EGYSEGEK = [
     { t: 'igaz', id: 'b5c', k: 'Az okos válasznak mindig vidámnak kell lennie.', j: false, m: 'Elég, ha igaz, és használni lehet.' },
     { t: 'sor', k: 'Ez a Tényellenőrzés. Rakd sorba a lépéseit!', e: ['Észreveszem: ez egy gondolat', 'Megnevezem a csapdát', 'Nyomozok: mi szól mellette és ellene', 'Választok egy okosabb mondatot'], m: 'Eleinte lassú, aztán egyre gyorsabb. Olyan, mint a kötőfék befűzése, csak fejben.' },
     { t: 'val', id: 'b5e', k: 'Mi a Tényellenőrzés célja?', j: 'Hogy pontosabban lássam a helyzetet', r: ['Hogy soha többé ne aggódjak', 'Hogy bebizonyítsam, hogy nincs baj'], m: 'Aggódni ezután is fogsz néha. Csak nem hiszel el mindent elsőre.' } ] },
-  { id: 'p2', cim: 'Próba: kapj el egyet!', proba: { k: 'Kapj el egy gondolatot!', s: ['Ha ma vagy a napokban ijesztő gondolatod támad, menj végig rajta egyszer, fejben vagy papíron.'], lista: ['Gondolat vagy tény?', 'Melyik csapda?', 'Mi szól mellette, és mi ellene?', 'Mi lenne az okosabb mondat?'], v: { k: 'Melyik csapda volt benne?', e: ['Jóslás', 'Felnagyítás', 'Mi van, ha-lánc', 'Egyik sem'] }, zaro: 'Elkaptad, és végigmentél rajta. Pont így kell.' } }
+  { id: 'p2', cim: 'Próba: kapj el egyet!', proba: { k: 'Kapj el egy gondolatot!', s: ['Ha ma vagy a napokban ijesztő gondolatod támad, menj végig rajta egyszer, fejben.'], lista: ['Gondolat vagy tény?', 'Melyik csapda?', 'Mi szól mellette, és mi ellene?', 'Mi lenne az okosabb mondat?'], v: { k: 'Melyik csapda volt benne?', e: ['Jóslás', 'Felnagyítás', 'Mi van, ha-lánc', 'Egyik sem'] }, zaro: 'Elkaptad, és végigmentél rajta. Pont így kell.' } }
 ] },
 
 /* ================================================================= 3 */
-{ cim: 'Amit a tested jelez', le: 'Mikor kell szólni, és mikor elég továbblépni.', jelveny: 'Jelfejtő', l: [
+{ cim: 'Amit a tested jelez', le: 'Mikor kell szólni, és mikor elég továbblépni.', jelveny: 'Jelfejtő', trukk: 'Kifelé fordítom a figyelmem', l: [
   { id: 'c1', cim: 'A tested sosem néma', f: [
     { t: 'info', c: 'Egész nap üzenget', s: ['A tested folyton jelez valamit: korog, bizsereg, viszket, melege van. Többnyire észre sem veszed.', 'Ez nem hiba. Így működik egy élő test.'], k: 'nyugi' },
-    { t: 'tobb', id: 'jelek', k: 'Melyik volt már neked is?', e: ['Korgott a hasam', 'Elzsibbadt a lábam', 'Csuklottam', 'Megrándult a szemhéjam', 'Bizsergett a kezem', 'Viszketett valamim'], m: 'Szinte mindenkivel előfordulnak ezek, és többnyire maguktól elmúlnak.' },
+    { t: 'tobb', id: 'jelek', kis: 'Többet is jelölhetsz.', k: 'Melyik fordul elő szinte mindenkivel?', e: ['Korog a hasa', 'Elzsibbad a lába', 'Csuklik', 'Megrándul a szemhéja', 'Bizsereg a keze', 'Viszket valamije'], m: 'Mindegyik. És többnyire maguktól elmúlnak.' },
     { t: 'val', id: 'c1a', k: 'Miért nem veszed észre a legtöbb jelet?', j: 'Mert másra figyelek', r: ['Mert nincsenek is', 'Mert valami baj van velem'], m: 'A jelek akkor is ott vannak, amikor játszol. Csak a figyelmed máshol jár.' },
     { t: 'igaz', id: 'c1b', k: 'Az egészséges test soha nem jelez semmit.', j: false, m: 'Az egészséges test is folyton jelez. A teljes csend lenne a furcsa.' },
     { t: 'val', id: 'c1c', k: 'Mesélsz valamit, és közben megkordul a hasad. Mit teszel?', j: 'Mesélek tovább', r: ['Megkérdezem, nem vagyok-e beteg', 'Onnantól a hasamat figyelem'], m: 'Észrevetted, és mentél tovább. Ennyi elég.' },
@@ -139,7 +139,7 @@ const EGYSEGEK = [
 ] },
 
 /* ================================================================= 4 */
-{ cim: 'Nem tudom biztosan', le: 'Hogyan lehet jól lenni akkor is, ha valami nem biztos.', jelveny: 'Kérdésbíró', l: [
+{ cim: 'Nem tudom biztosan', le: 'Hogyan lehet jól lenni akkor is, ha valami nem biztos.', jelveny: 'Kérdésbíró', trukk: 'Tíz perc várás', l: [
   { id: 'd1', cim: 'Naponta százszor', f: [
     { t: 'info', c: 'Tele van kérdéssel a nap', s: ['Esni fog szombaton? Ki mellett ülsz jövőre? Ízlik majd az ebéd?', 'Naponta százszor nem tudsz valamit biztosan, és mégis telik a nap.'], k: 'gondol' },
     { t: 'tobb', id: 'bizt', k: 'Melyikkel bírsz együtt élni, pedig nem biztos?', e: ['Milyen idő lesz holnap', 'Mit kapok a szülinapomra', 'Hányas lesz a dolgozatom', 'Ki nyeri a következő meccset', 'Mikor lesz hószünet'], m: 'Ezek szerint tudsz bizonytalanságban élni. A riasztó csak néhány témánál követel biztosat.' },
@@ -150,7 +150,7 @@ const EGYSEGEK = [
     { t: 'info', c: '{nev} és a jutalomfalat', s: ['{nev} kap egy falatot, és két perc múlva ugyanúgy néz rád. Nem azért, mert éhes, hanem mert bevált.', 'A riasztó is így működik. Ha választ kap, nemsokára újra kérdez.'], k: 'orul' },
     { t: 'val', id: 'd2a', k: 'Ötödször is megkérdezed: „Ugye nem lesz baj?” Meddig nyugtat meg a válasz?', j: 'Pár percig', r: ['Egy hétig', 'Örökre'], m: 'Aztán jön a következő kérdés, és minden válasz után egy kicsit hamarabb.' },
     { t: 'szet', k: 'Ellenőrizgetés vagy rendes kérdés?', a: 'Ellenőrizgetés', b: 'Rendes kérdés', e: [['Ugye biztosan nem vagyok beteg?', 0], ['Mikor indulunk?', 1], ['Megint megnézem a torkomat a tükörben', 0], ['Hogyan működik a hőmérő?', 1]], m: 'Ellenőrizgetésnél már tudod a választ, csak még egyszer hallani szeretnéd.' },
-    { t: 'tobb', id: 'ellen', k: 'Te hogyan szoktál ellenőrizni?', e: ['Többször megkérdezem ugyanazt', 'Nézegetem vagy tapogatom magam', 'Rákeresek a neten', 'Figyelem, nincs-e baja valakinek', 'Sokszor átgondolom', 'Nem szoktam'], m: 'Jó, hogy tudod. A következő leckében kapsz rá egy eszközt.' },
+    { t: 'val', id: 'd2e', k: '{nev} ötpercenként megnézi, megvan-e még az elásott csontja. Mi lesz ebből?', j: 'Egyre gyakrabban akarja megnézni', r: ['Örökre megnyugszik', 'Elfelejti, hová ásta el'], m: 'Egy nézés csak pár percre elég. A következő leckében jön rá egy trükk.' },
     { t: 'igaz', id: 'd2c', k: 'Aki többször ellenőriz, az hosszú távon kevesebbet szorong.', j: false, m: 'Fordítva. Minden ellenőrzés azt üzeni a riasztónak, hogy fontos dolgot jelzett.' },
     { t: 'val', id: 'd2d', k: 'Mi történik, ha a riasztó nem kap választ?', j: 'Eleinte hangosabb, aztán lassan halkul', r: ['Egyre hangosabb lesz, és soha többé nem áll le', 'Azonnal elhallgat'], m: 'Az eleje a legnehezebb. Ha ezt előre tudod, nem lep meg.' } ] },
   { id: 'r4', cim: 'Ismétlés', ism: ['d1a', 'd1b', 'd1c', 'd2a', 'd2c', 'd2d', 'c4c', 'c4e', 'b1d', 'b3e'] },
@@ -177,7 +177,7 @@ const EGYSEGEK = [
 ] },
 
 /* ================================================================= 5 */
-{ cim: 'Bátor lépések', le: 'Kis lépésekben arra, amit eddig kerültél.', jelveny: 'Bátor lépő', l: [
+{ cim: 'Bátor lépések', le: 'Kis lépésekben arra, amit eddig kerültél.', jelveny: 'Bátor lépő', trukk: 'Egy kis bátor lépés', l: [
   { id: 'e1', cim: 'Amit kerülsz, megnő', f: [
     { t: 'info', c: 'A kerülőút ára', s: ['Ha kikerülsz valamit, amitől félsz, azonnal jobb lesz. Ezért olyan csábító.', 'Csakhogy a riasztó ebből azt tanulja: jó, hogy szóltam. Legközelebb hangosabb lesz.'], k: 'gondol' },
     { t: 'val', id: 'e1a', k: '{nev} fél a porszívótól, ezért mindig kimegy, amikor bekapcsolják. Mi lesz ebből?', j: 'Továbbra is félni fog tőle', r: ['Idővel magától megszereti a hangját', 'Elfelejti, hogy félt'], m: 'Sosem derül ki számára, hogy a porszívó csak hangos.' },
@@ -215,12 +215,12 @@ const EGYSEGEK = [
 /* ================================================================= 6 */
 { cim: 'A saját terved', le: 'Összerakod, neked mi vált be.', jelveny: 'Edző', l: [
   { id: 'f1', cim: 'Mi mire jó?', f: [
-    { t: 'info', c: 'Már sok mindent tudsz', s: ['Öt fejezet, öt eszköz. Most azt gyakoroljuk, hogy melyiket mikor vedd elő.'], k: 'orul' },
-    { t: 'par', k: 'Melyik helyzethez melyik eszköz való?', e: [['Szól a riasztó', 'számot adok neki'], ['„Mi van, ha…?”', 'gondolat vagy tény?'], ['Ötödször is kérdeznék', 'tíz perc várás'], ['Inkább el se mennék', 'egy kis bátor lépés']], m: 'Nem kell tökéletesen választani. Bármelyik jobb, mint az ellenőrizgetés.' },
+    { t: 'info', c: 'Már sok mindent tudsz', s: ['Öt trükköt tudsz: számot adsz neki, tényellenőrzés, kifelé fordított figyelem, tíz perc várás és egy kis bátor lépés.', 'Most azt gyakoroljuk, hogy melyik mikor jó.'], k: 'orul' },
+    { t: 'par', k: 'Melyik helyzethez melyik trükk való?', e: [['Szól a riasztó', 'számot adok neki'], ['„Mi van, ha…?”', 'tényellenőrzés'], ['Ötödször is kérdeznék', 'tíz perc várás'], ['Inkább el se mennék', 'egy kis bátor lépés']], m: 'Nem kell tökéletesen választani. Bármelyik jobb, mint az ellenőrizgetés.' },
     { t: 'val', id: 'f1b', k: '„Mi van, ha elkapok valamit a moziban?” Mivel kezded?', j: 'Tényellenőrzéssel: ez gondolat vagy tény?', r: ['Rögtön hazamegyek', 'Elmegyek, de közben végig a torkomat figyelem'], m: 'Gondolat, méghozzá jóslás. A filmet közben végig lehet nézni.' },
     { t: 'val', id: 'f1c', k: 'Már szóltál a torkodról, mégis újra kérdeznél. Mivel kezded?', j: 'Tíz perc várással', r: ['Kereséssel a neten', 'Egy alaposabb ellenőrzéssel'], m: 'Ha közben erősebb lesz, vagy valami új jön, szólj. Az új hír nem ellenőrizgetés.' },
     { t: 'val', id: 'f1d', k: 'Nem akarsz elmenni egy szülinapra, mert izgulsz. Mivel kezded?', j: 'Egy kis lépéssel: fél órára elmegyek', r: ['Otthon maradok, amíg elmúlik', 'Addig gondolkodom, amíg biztos nem leszek'], m: 'Ha már ott vagy, sokszor kiderül, hogy maradnál is.' },
-    { t: 'igaz', id: 'f1e', k: 'Minden helyzethez pontosan egy jó eszköz van.', j: false, m: 'Több is működhet. A legjobb az, amelyiket tényleg előveszed.' } ] },
+    { t: 'igaz', id: 'f1e', k: 'Minden helyzethez pontosan egy jó trükk van.', j: false, m: 'Több is működhet. A legjobb az, amelyiket tényleg előveszed.' } ] },
   { id: 'f2', cim: 'Egy nehéz reggel', f: [
     { t: 'info', c: 'Hétfő, háromnegyed hét', s: ['Fáj egy kicsit a hasad, és ma dolgozat lesz. Végigmegyünk a reggelen, és te döntesz.'], k: 'gondol' },
     { t: 'val', id: 'f2a', k: 'Mi legyen az első?', j: 'Számot adok neki: most 4-es', r: ['Rákeresek, mi bajom lehet', 'Bebújok az ágyba, és figyelem'], m: 'Egy szám, és máris kívülről nézed.' },
@@ -231,21 +231,21 @@ const EGYSEGEK = [
   { id: 'r6', cim: 'Nagy ismétlés', ism: ['1b', '2d', '3c', '4b', '4d', 'b1c', 'b2e', 'b4c', 'b5b', 'c2c', 'c3b', 'c4a', 'c4c', 'd2a', 'd3c', 'd4a', 'd5b', 'e1d', 'e2b', 'e4a'], db: 8 },
   { id: 'f3', cim: 'Ha tényleg beteg leszel', f: [
     { t: 'info', c: 'Előfordul', s: ['Időnként mindenki megbetegszik. Nem az aggódás miatt, és nem azért, mert elrontott valamit.', 'A nátha és a hasonlók pihenéssel többnyire elmúlnak. A komolyabb dolgokkal orvosok foglalkoznak.'], k: 'nyugi' },
-    { t: 'tobb', id: 'segitett', k: 'Mi segített, amikor legutóbb beteg voltál?', e: ['Pihentem', 'Vigyázott rám valaki', 'Filmet néztem', 'Sokat aludtam', 'Orvoshoz mentünk', 'Nem emlékszem'], m: 'Volt segítséged. Ezt a riasztó gyakran kihagyja a történetből.' },
+    { t: 'tobb', id: 'segitett', kis: 'Többet is jelölhetsz.', k: 'Mi segít, ha valaki beteg?', e: ['Pihenés', 'Valaki, aki vigyáz rá', 'Sok alvás', 'Egy jó film', 'Orvos, ha kell'], m: 'Mindegyik. Ezt a részt a riasztó gyakran kihagyja a történetből.' },
     { t: 'val', id: 'f3a', k: 'Mi a te dolgod, ha beteg vagy?', j: 'Pihenni, és elmondani, hogy érzem magam', r: ['Kitalálni a tüneteimből, hogy mi lehet a bajom', 'Kideríteni, ki tehet róla'], m: 'A többit a felnőttek és az orvosok intézik.' },
     { t: 'igaz', id: 'f3b', k: 'Ha beteg leszek, akkor nem vigyáztam eléggé.', j: false, m: 'A legóvatosabb ember is megbetegszik néha. Ez nem a te hibád.' },
     { t: 'val', id: 'f3c', k: 'Mit ad hozzá az aggódás ahhoz, hogy egészséges maradj?', j: 'Semmit, csak elveszi a mai napot', r: ['Erősebb lesz tőle a testem', 'Távol tartja a bajt'], m: 'Az alvás, az evés és a mozgás hasznos. Az aggódás nem tesz hozzájuk semmit.' } ] },
   { id: 'f4', cim: 'Hullámzik', f: [
     { t: 'info', c: 'Lesznek nehezebb hetek', s: ['Néha hetekig csendes a riasztó, aztán megint hangos lesz. Ez nem azt jelenti, hogy elölről kell kezdened.'], k: 'nyugi' },
-    { t: 'val', id: 'f4a', k: 'Két jó hét után megint erősebb a szorongás. Mit jelent?', j: 'Nehezebb nap van, előveszem az eszközeimet', r: ['Minden hiába volt, kezdhetem az egészet elölről', 'Valami elromlott bennem'], m: 'Amit egyszer megtanultál, az megmarad. Legfeljebb elő kell venni.' },
-    { t: 'igaz', id: 'f4b', k: 'Ha fáradt vagy éhes vagyok, hangosabb lehet a riasztó.', j: true, m: 'Ilyenkor néha egy szendvics vagy egy korai lefekvés a legjobb eszköz.' },
+    { t: 'val', id: 'f4a', k: 'Két jó hét után megint erősebb a szorongás. Mit jelent?', j: 'Nehezebb nap van, előveszem a trükkjeimet', r: ['Minden hiába volt, kezdhetem az egészet elölről', 'Valami elromlott bennem'], m: 'Amit egyszer megtanultál, az megmarad. A következő leckében össze is írod, neked melyik válik be.' },
+    { t: 'igaz', id: 'f4b', k: 'Ha fáradt vagy éhes vagyok, hangosabb lehet a riasztó.', j: true, m: 'Ilyenkor néha egy szendvics vagy egy korai lefekvés a legjobb trükk.' },
     { t: 'val', id: 'f4c', k: 'Mikor kérj több segítséget?', j: 'Ha napokig nem megy tőle az alvás, a suli vagy a játék', r: ['Ha egyszer is szorongok', 'Soha, mert ezt mindenkinek egyedül kell megoldania magában'], m: 'Ilyenkor szólj egy felnőttnek vagy a pszichológusodnak. Ez is bátor lépés.' },
-    { t: 'tobb', id: 'ember', k: 'Kinek szólhatsz, ha nehéz?', e: ['Anya', 'Apa', 'Nagyszülő', 'Tanító', 'Pszichológus', 'Testvér vagy barát', 'Valaki más'], m: 'Ők is bekerülnek a tervedbe.' } ] },
+    { t: 'tobb', id: 'ember', kis: 'Többet is jelölhetsz.', k: 'Kinek lehet szólni, ha valami nehéz?', e: ['Anya', 'Apa', 'Nagyszülő', 'Tanító', 'Pszichológus'], m: 'Bármelyiküknek. Elég egy mondat: „Most nehéz, segítesz?”' } ] },
   { id: 'f5', cim: 'Összerakod a terved', f: [
-    { t: 'tobb', id: 'eszk', k: 'Neked melyik eszköz vált be?', e: ['Számot adok neki', 'Gondolat vagy tény?', 'Egyszer szólok', 'Kifelé fordítom a figyelmem', 'Tíz perc várás', 'Egy kis bátor lépés'], m: 'Kettő-három bőven elég. Később bármikor cserélhetsz.' },
+    { t: 'tobb', id: 'eszk', k: 'Neked mi vált be?', e: ['Számot adok neki', 'Tényellenőrzés', 'Egyszer szólok', 'Kifelé fordítom a figyelmem', 'Tíz perc várás', 'Egy kis bátor lépés'], m: 'Kettő-három bőven elég. Később átírhatod {nev} oldalán.' },
     { t: 'tobb', id: 'kozben', k: 'Mit csinálsz szívesen, amíg halkul?', e: ['Rajzolok', 'Játszom valakivel', 'Olvasok', 'Zenét hallgatok', 'Mozgok vagy kimegyek', 'Építek valamit', 'Állatokkal vagyok'], m: 'Jó, ha előre megvan, így nem akkor kell kitalálni.' },
     { t: 'tobb', id: 'mondat', k: 'Melyik mondatot mondanád magadnak?', e: ['Ez egy gondolat, nem tény', 'Lehet, hogy igen, lehet, hogy nem', 'Izgulok, és így is megy', 'Magától is csökken', 'Ezt most a felnőttek intézik'], m: 'Ezt a mondatot nehéz percben is könnyű lesz előhúzni.' },
     { t: 'terv' } ] },
-  { id: 'p6', cim: 'Próba: taníts meg valakit!', proba: { k: 'Taníts meg valakit!', s: ['Válaszd ki az egyik eszközt, és magyarázd el valakinek a saját szavaiddal.', 'Amit el tudsz magyarázni, azt tényleg tudod.'], v: { k: 'Kinek tanítottad meg?', e: ['Anyának', 'Apának', 'A testvéremnek', 'Egy barátomnak', 'Valaki másnak'] }, zaro: 'Mostantól te is edző vagy.' } }
+  { id: 'p6', cim: 'Próba: taníts meg valakit!', proba: { k: 'Taníts meg valakit!', s: ['Válaszd ki az egyik trükköt, és magyarázd el valakinek a saját szavaiddal.', 'Amit el tudsz magyarázni, azt tényleg tudod.'], csip: ['Számot adok neki', 'Tényellenőrzés', 'Kifelé fordítom a figyelmem', 'Tíz perc várás', 'Egy kis bátor lépés'], v: { k: 'Kinek tanítottad meg?', e: ['Anyának', 'Apának', 'A testvéremnek', 'Egy barátomnak', 'Valaki másnak'] }, zaro: 'Mostantól te is edző vagy.' } }
 ] }
 ];

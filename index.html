@@ -55,12 +55,11 @@ p{text-wrap:pretty}
 </main>
 
 <style>
-.doboz{padding:18px;border-radius:24px;background:var(--lap);display:grid;gap:12px;margin-top:12px}.doboz h2+p{margin-top:-6px}
+.doboz{padding:18px;border-radius:24px;background:var(--lap);display:grid;gap:12px;margin-top:12px}.doboz h2+p{margin-top:-6px}.doboz .g2{background:var(--bg)}
 .sk{display:grid;gap:8px}.sk output{font-size:58px;line-height:1;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}.sk .v{display:flex;justify-content:space-between;font-size:15px;color:var(--halk);font-weight:600}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--nar) var(--sz,0%),var(--vonal) var(--sz,0%))}input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--vonal)}input[type=range]::-moz-range-progress{height:14px;border-radius:7px;background:var(--nar)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-10px;border-radius:17px;background:var(--ink);border:4px solid var(--bg)}input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:17px;background:var(--ink);border:4px solid var(--bg)}
 .otlet{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.otlet span{padding:8px 14px;border-radius:18px;background:var(--lap);font-size:16px;font-weight:600}
-.meres{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;font-size:15px;font-weight:600}.meres div{display:grid;gap:3px}.meres i{display:block;height:9px;border-radius:5px;background:var(--vonal);min-width:9px}.meres i+i{background:var(--nar)}
 </style>
 
 
@@ -77,10 +76,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;heigh
 <section class="doboz"><h2>Holmik</h2><p class="kis halk" id="ruhaSz"></p><div class="ruhak" id="ruhak"></div></section>
 <section class="doboz"><h2>Jelvények</h2><div class="jelv" id="jelv"></div></section>
 <section class="doboz" id="dobozD" hidden><h2>A csukott doboz</h2><p id="dobozSz"></p><button class="g" id="dobozG">Kinyitom</button></section>
-<section class="doboz" id="tervD" hidden><h2>A saját terved</h2><div class="terv" id="terv"></div></section>
-<section class="doboz"><h2>Ha most nehéz egyedül</h2><p>Nem kell magyarázkodnod. Elég, ha ezt megmutatod egy felnőttnek.</p><button class="g" id="mutat">Megmutatom</button><p class="kis halk">Ha erősen fáj valamid, vagy nagy a baj, ne az appal kezdd. Szólj rögtön egy felnőttnek.</p></section>
-<section class="doboz"><label for="knev" style="font-weight:800;font-size:20px">Hogy hívjátok?</label><input id="knev" maxlength="14" autocomplete="off" autocapitalize="words"></section>
-<section class="doboz"><h2>Mire jó ez az app?</h2><p>A szorongással bánni ugyanúgy lehet tanulni, mint biciklizni: kis lépésekben, sok gyakorlással. A leckék olyan módszerekből készültek, amilyeneket pszichológusok is használnak. Orvost és pszichológust nem helyettesít.</p><p class="kis halk">Amit itt beírsz, ezen a telefonon marad.</p><button class="g g2" id="torol">Mindent elölről kezdek</button></section>
+<section class="doboz" id="tervD" hidden><h2>A saját terved</h2><div class="terv" id="terv"></div><button class="g g2" id="tervAt">Átírom</button></section>
+<section class="doboz"><label for="knev" style="font-weight:800;font-size:20px">Mi legyen a neve?</label><input id="knev" maxlength="14" autocomplete="off" autocapitalize="words"></section>
+<section class="doboz"><h2>Mire jó ez?</h2><p>Trükköket tanulsz arra, mit kezdj az aggódással. Olyan ez, mint a biciklizés: gyakorlással megy egyre jobban.</p><p class="kis halk">Ha erősen fáj valamid, vagy nagy a baj, ne itt kezdd. Szólj rögtön egy felnőttnek.</p><button class="g g2" id="torol">Mindent elölről kezdek</button></section>
 </main>
 
 <style>
@@ -106,13 +104,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;heigh
 
 <style>
 #proba{position:absolute;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column}#pFej{flex:none;padding:calc(var(--t) + 4px) 10px 0}#pFej button{width:44px;height:44px;display:grid;place-items:center}#pTest{flex:1;overflow-y:auto;padding:8px 20px 18px;display:flex;flex-direction:column;gap:14px}#pTest p{font-size:18px}#pTest h2{margin-top:8px}#pTest ol{margin:0;padding-left:24px;font-weight:600;line-height:1.6}#pLab{flex:none;padding:10px 20px var(--b);display:grid;gap:8px}
-.uj{padding:12px 18px;border-radius:18px;background:var(--foH);font-weight:700}.futas{display:grid;gap:8px;padding:14px 16px;border-radius:20px;background:var(--lap)}.pottyok{display:flex;justify-content:center;gap:12px}.pottyok i{width:30px;height:30px;border-radius:15px;background:var(--lap);border:3px solid var(--vonal)}.pottyok .on{background:var(--fo);border-color:var(--fo)}
+.uj{padding:12px 18px;border-radius:18px;background:var(--foH);font-weight:700}.pottyok{display:flex;justify-content:center;gap:12px}.pottyok i{width:30px;height:30px;border-radius:15px;background:var(--lap);border:3px solid var(--vonal)}.pottyok .on{background:var(--fo);border-color:var(--fo)}
 </style>
 <section id="proba" hidden><div id="pFej"><button id="pKi" aria-label="Bezárás"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div><div id="pTest"></div><div id="pLab"><button class="g" id="pG"></button><button class="g g2" id="pG2"></button></div></section>
 
 <style>
-#udv,#mutato{position:absolute;inset:0;z-index:12;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:calc(var(--t) + 14px) 24px var(--b)}#udv .k{flex:1;min-height:0;display:grid;place-items:center}#udv .k svg{height:100%;max-height:300px;width:auto}#udv p{font-size:19px;margin-top:10px}#udv .p{display:flex;gap:7px;justify-content:center}#udv .p i{width:9px;height:9px;border-radius:5px;background:var(--vonal)}#udv .p .on{background:var(--fo);width:26px}
-#mutato{background:#2447C9;color:#fff}#mutato h1{font-size:clamp(34px,10.5vw,48px);line-height:1.12}#mutato .g{background:#fff;color:#172033}
+#udv{position:absolute;inset:0;z-index:12;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:calc(var(--t) + 14px) 24px var(--b)}#udv .k{flex:1;min-height:0;display:grid;place-items:center}#udv .k svg{height:100%;max-height:300px;width:auto}#udv p{font-size:19px;margin-top:10px}#udv .p{display:flex;gap:7px;justify-content:center}#udv .p i{width:9px;height:9px;border-radius:5px;background:var(--vonal)}#udv .p .on{background:var(--fo);width:26px}
 dialog{width:min(420px,calc(100vw - 36px));padding:24px 22px 20px;border:0;border-radius:28px;background:light-dark(#fff,#1F2B3B);color:var(--ink)}dialog .g2{background:light-dark(#F0F3F8,#2E3D52)}dialog::backdrop{background:rgba(10,18,32,.55)}dialog p{margin:10px 0 18px}dialog .g+.g{margin-top:9px}
 .ruhak svg{background:light-dark(transparent,#DCE3F1);border-radius:12px}.ruhak [aria-pressed] svg{opacity:1}
 .info .terv p{color:var(--ink);font-size:18px}
@@ -120,7 +117,6 @@ dialog{width:min(420px,calc(100vw - 36px));padding:24px 22px 20px;border:0;borde
 @media(max-height:620px){.dob svg{height:84px;width:auto}.kesobb{display:none}.veg{gap:8px}.veg .k{width:36%}.info .k{width:min(120px,30%)}.info{gap:10px}#pTest{gap:10px}#pTest h2{margin-top:2px}.sk output{font-size:46px}.szam{font-size:74px}}
 </style>
 <section id="udv" hidden><div class="k" id="uK"></div><div><h1 tabindex="-1" id="uC"></h1><p id="uS"></p></div><div style="display:grid;gap:16px"><div class="p" id="uP" aria-hidden="true"></div><button class="g" id="uG"></button></div></section>
-<section id="mutato" hidden><p style="font-size:17px;padding-top:8px">Ezt mutasd meg:</p><h1 tabindex="-1">Most erős bennem a szorongás. Maradj velem egy kicsit!</h1><div style="display:grid;gap:12px"><p class="kis">Nincs itt felnőtt? Hívd fel anyát vagy apát. Ha nem éred el őket, a Kék Vonal éjjel-nappal, ingyen meghallgat: <a href="tel:116111" style="color:#fff;font-weight:800;-webkit-user-select:text;user-select:text">116-111</a></p><button class="g" id="mKi">Bezárom</button></div></section>
 <dialog id="abl" aria-labelledby="aC"><h2 id="aC"></h2><p id="aS"></p><button class="g" id="aI"></button><button class="g g2" id="aN"></button></dialog>
 </div>
 
